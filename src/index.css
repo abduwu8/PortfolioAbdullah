@@ -5,17 +5,107 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --p-bg: #ffffff;
+    --p-bg-elevated: #f7f7f7;
+    --p-surface: rgba(0, 0, 0, 0.04);
+    --p-text: #000000;
+    --p-text-muted: #000000;
+    --p-line: rgba(0, 0, 0, 0.25);
+    --p-border: rgba(0, 0, 0, 0.15);
+    --p-border-strong: rgba(0, 0, 0, 0.25);
+    --p-ring: rgba(0, 0, 0, 0.12);
+    --p-dot: rgba(0, 0, 0, 0.45);
+    --p-card-shadow: rgba(0, 0, 0, 0.06);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --p-bg: #0e0f10;
+    --p-bg-elevated: #111214;
+    --p-surface: rgba(0, 0, 0, 0.3);
+    --p-text: #f1f5f9;
+    --p-text-muted: #94a3b8;
+    --p-line: rgba(255, 255, 255, 0.25);
+    --p-border: rgba(255, 255, 255, 0.1);
+    --p-border-strong: rgba(255, 255, 255, 0.15);
+    --p-ring: rgba(255, 255, 255, 0.1);
+    --p-dot: #475569;
+    --p-card-shadow: rgba(255, 255, 255, 0.04);
+  }
+
   /*
     Horizontal overflow only on the document root.
-    Do NOT set overflow-x: hidden on both html and body — in CSS, that forces
+    Do NOT set overflow-x: hidden on both html and body. In CSS, that forces
     overflow-y to compute to auto on each, so both become scroll containers → double scrollbars.
   */
   html {
     font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
     overflow-x: clip;
+    background-color: var(--p-bg);
+    color: var(--p-text);
   }
 
   body {
     margin: 0;
+    background-color: var(--p-bg);
+    color: var(--p-text);
   }
+}
+
+@layer components {
+  /* White-on-black PNG assets; invert in light mode for black icons */
+  .mono-icon {
+    filter: invert(1);
+    transition: filter 0.32s ease;
+  }
+
+  .dark .mono-icon {
+    filter: none;
+  }
+}
+
+/* Circular theme reveal — page stays visible; only colors morph */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.42s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::view-transition-old(root) {
+    animation: none;
+    z-index: 0;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 1;
+    animation-name: theme-circle-in;
+  }
+
+  @keyframes theme-circle-in {
+    from {
+      clip-path: circle(0px at var(--theme-x) var(--theme-y));
+    }
+    to {
+      clip-path: circle(var(--theme-r) at var(--theme-x) var(--theme-y));
+    }
+  }
+}
+
+/* Fallback when View Transitions API is unavailable */
+html.theme-color-ease *,
+html.theme-color-ease *::before,
+html.theme-color-ease *::after {
+  transition-property: background-color, color, border-color, outline-color, fill, stroke,
+    box-shadow;
+  transition-duration: 0.32s;
+  transition-timing-function: ease;
+}
+
+html.theme-color-ease img:not(.mono-icon),
+html.theme-color-ease video,
+html.theme-color-ease iframe {
+  transition: none !important;
 }
