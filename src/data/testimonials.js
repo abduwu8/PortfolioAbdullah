@@ -1,4 +1,14 @@
+import irfanKhanAvatar from '../assets/testimonials/irfan-khan.jpg'
+
 export const testimonials = [
+  {
+    id: 'irfan-khan',
+    name: 'Irfan Khan',
+    company: 'Manager - SVKM',
+    avatar: irfanKhanAvatar,
+    href: 'https://www.linkedin.com/in/irfankhannn/',
+    quote: 'Exceptional developer; elite leadership potential.',
+  },
   {
     id: 'baris-uz',
     name: 'Baris Uz',

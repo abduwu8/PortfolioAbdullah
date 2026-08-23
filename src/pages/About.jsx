@@ -18,8 +18,7 @@ function AboutSection() {
         className="mt-8 space-y-5 text-[15px] leading-7 text-p-text sm:text-base"
       >
         <p>
-          I&apos;m <span className="text-p-text">Abdullah</span>, a 20yo developer. I love to
-          contribute to open source and building random projects.
+          I&apos;m <span className="text-p-text">Abdullah</span>, a 20yo developer. I blend creativity with practical engineering.
         </p>
         <p>
           I geek out on{' '}
@@ -30,9 +29,7 @@ function AboutSection() {
           <span className="font-semibold text-p-text">And of course, research work!</span>
         </p>
         <p>
-          When code&apos;s on pause (rare, I know), I&apos;m usually exploring new tech stacks,
-          reading programming books and blogs, sharpening interview skills, or building projects
-          for fun and open source.
+        I’m a software engineer with a huge passion for research and open-source development. I love building across the whole application and experimenting with new tech. I'm always down to chat about engineering blogs, good tech books, or fun side projects!
         </p>
       </motion.div>
 
