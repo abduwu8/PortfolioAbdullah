@@ -6,9 +6,10 @@ import run3 from '../pixels/run3.png'
 import run4 from '../pixels/run4.png'
 
 const RUN_FRAMES = [run1, run2, run3, run4]
-const RUN_SPEED = 0.85
-const RUN_FRAME_MS = 140
+const RUN_SPEED_PX_PER_SEC = 210
+const RUN_FRAME_MS = 95
 const SPRITE_OFFSET = 80
+const MAX_FRAME_DT = 0.05
 
 function preloadImages() {
   ;[standingImg, ...RUN_FRAMES].forEach((src) => {
@@ -30,6 +31,7 @@ function PixelRunner({ paused = false, containerRef }) {
     charX: -SPRITE_OFFSET,
     frameIndex: 0,
     lastFrameTime: 0,
+    lastTick: 0,
     hasCompleted: false,
   })
 
@@ -64,6 +66,7 @@ function PixelRunner({ paused = false, containerRef }) {
     s.charX = -SPRITE_OFFSET
     s.frameIndex = 0
     s.lastFrameTime = 0
+    s.lastTick = 0
     s.hasCompleted = false
   }, [active])
 
@@ -93,7 +96,8 @@ function PixelRunner({ paused = false, containerRef }) {
       const exitX = trackWidth + SPRITE_OFFSET
 
       if (isActive && !s.hasCompleted && !isPaused && trackWidth > 0) {
-        s.charX += RUN_SPEED
+        const dt = s.lastTick ? Math.min((now - s.lastTick) / 1000, MAX_FRAME_DT) : 1 / 60
+        s.charX += RUN_SPEED_PX_PER_SEC * dt
         if (s.charX >= exitX) {
           s.charX = exitX - SPRITE_OFFSET / 2
           s.hasCompleted = true
@@ -104,6 +108,8 @@ function PixelRunner({ paused = false, containerRef }) {
           s.lastFrameTime = now
         }
       }
+
+      s.lastTick = now
 
       const char = charRef.current
       if (char) {

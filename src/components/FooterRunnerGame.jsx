@@ -15,10 +15,25 @@ const CHAR_X = 56
 const CHAR_WIDTH = 52
 const CHAR_HEIGHT = 96
 const OBSTACLE_SIZE = 46
-const GRAVITY = 0.26
-const JUMP_VELOCITY = 7.4
-const BASE_SPEED = 3.0
-const MAX_SPEED = 5.2
+const GRAVITY = 1680
+const JUMP_VELOCITY = 620
+const BASE_SPEED = 360
+const MAX_SPEED = 620
+const ACCELERATION = 3.2
+const MAX_FRAME_DT = 0.05
+const JUMP_DURATION = (2 * JUMP_VELOCITY) / GRAVITY
+const LANDING_WINDOW = 0.24
+const MIN_CLEAR_TIME = JUMP_DURATION + LANDING_WINDOW
+
+function randomSpawnDelay(speed = BASE_SPEED) {
+  const t = Math.min(1, Math.max(0, (speed - BASE_SPEED) / (MAX_SPEED - BASE_SPEED)))
+  const extra = 280 + Math.random() * (1700 - t * 500)
+  return MIN_CLEAR_TIME * 1000 + extra
+}
+
+function minObstacleGap(speed) {
+  return speed * MIN_CLEAR_TIME + OBSTACLE_SIZE
+}
 
 const GameContext = createContext(null)
 
@@ -45,6 +60,8 @@ function useGameEngine(onActiveChange) {
     charVy: 0,
     obstacles: [],
     lastSpawn: 0,
+    nextSpawnDelay: randomSpawnDelay(BASE_SPEED),
+    lastTick: 0,
     speed: BASE_SPEED,
     score: 0,
     nextId: 0,
@@ -62,7 +79,9 @@ function useGameEngine(onActiveChange) {
       charY: 0,
       charVy: 0,
       obstacles: [],
-      lastSpawn: now + 900,
+      lastSpawn: now,
+      nextSpawnDelay: randomSpawnDelay(BASE_SPEED),
+      lastTick: 0,
       speed: BASE_SPEED,
       score: 0,
       nextId: 0,
@@ -130,31 +149,39 @@ function useGameEngine(onActiveChange) {
     const tick = (now) => {
       const s = stateRef.current
       const trackWidth = trackRef.current?.offsetWidth ?? 800
+      const dt = s.lastTick ? Math.min((now - s.lastTick) / 1000, MAX_FRAME_DT) : 1 / 60
+      s.lastTick = now
 
       if (s.charY > 0 || s.charVy !== 0) {
-        s.charVy -= GRAVITY
-        s.charY += s.charVy
+        s.charVy -= GRAVITY * dt
+        s.charY += s.charVy * dt
         if (s.charY <= 0) {
           s.charY = 0
           s.charVy = 0
         }
       }
 
-      s.speed = Math.min(MAX_SPEED, BASE_SPEED + s.score / 600)
+      s.speed = Math.min(MAX_SPEED, s.speed + ACCELERATION * dt)
       s.obstacles = s.obstacles
-        .map((obstacle) => ({ ...obstacle, x: obstacle.x - s.speed }))
+        .map((obstacle) => ({ ...obstacle, x: obstacle.x - s.speed * dt }))
         .filter((obstacle) => obstacle.x > -OBSTACLE_SIZE)
 
-      if (now - s.lastSpawn > 1900 + Math.random() * 1400) {
+      const spawnX = trackWidth + OBSTACLE_SIZE
+      const lastObstacle = s.obstacles[s.obstacles.length - 1]
+      const hasRoom =
+        !lastObstacle || spawnX - lastObstacle.x >= minObstacleGap(s.speed)
+
+      if (hasRoom && now - s.lastSpawn > s.nextSpawnDelay) {
         s.obstacles.push({
           id: s.nextId++,
-          x: trackWidth + OBSTACLE_SIZE,
+          x: spawnX,
           logo: pickLogo(),
         })
         s.lastSpawn = now
+        s.nextSpawnDelay = randomSpawnDelay(s.speed)
       }
 
-      s.score += 1
+      s.score += dt * 60 * (s.speed / BASE_SPEED)
 
       const charLeft = CHAR_X + 12
       const charRight = CHAR_X + CHAR_WIDTH - 10
