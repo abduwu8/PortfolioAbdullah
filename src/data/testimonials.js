@@ -1,6 +1,16 @@
 import irfanKhanAvatar from '../assets/testimonials/irfan-khan.jpg'
+import nikhatjahanShaikhAvatar from '../assets/testimonials/nikhatjahan-shaikh.jpg'
 
 export const testimonials = [
+  {
+    id: 'nikhatjahan-shaikh',
+    name: 'Nikhatjahan Shaikh',
+    company: 'Assistant HR Manager @ RK Swamy',
+    avatar: nikhatjahanShaikhAvatar,
+    href: 'https://www.linkedin.com/in/nikhatjahankhan1511/',
+    quote:
+      'Abdullah is a standout software engineer who combines excellent technical skills with the independent drive to build and ship high-impact projects.',
+  },
   {
     id: 'irfan-khan',
     name: 'Irfan Khan',

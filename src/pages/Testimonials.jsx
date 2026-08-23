@@ -7,7 +7,7 @@ function TestimonialsSection() {
     <Section id="testimonials" title="Testimonials" subtitle="What people say">
       <div className="overflow-x-clip pb-16">
         <p className="mt-8 px-6 text-sm leading-7 text-p-muted">
-          See what people I&apos;ve worked with are saying about my work and projects.
+          See what people say about me.
         </p>
 
         <div className="relative mt-12 border-y border-p-line sm:left-1/2 sm:w-screen sm:-translate-x-1/2">
