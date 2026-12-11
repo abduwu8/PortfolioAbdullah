@@ -5,9 +5,9 @@ function PageLayout({ children, title, subtitle, showProfile = false }) {
   const isStandalone = Boolean(title)
 
   return (
-    <main className="relative min-h-screen w-full bg-p-bg text-p-text">
+    <main className="relative min-h-screen w-full bg-transparent text-p-text dark:bg-p-bg">
       <div
-        className={`relative mx-auto flex w-full max-w-3xl flex-col items-stretch pt-[78px] ${
+        className={`relative mx-auto flex w-full max-w-3xl flex-col items-stretch pt-[78px] pb-64 ${
           isStandalone ? 'min-h-screen' : ''
         }`}
       >

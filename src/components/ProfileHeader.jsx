@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import linked from '../assets/linked.png'
-import PixelRunner from './PixelRunner'
 import { sectionVariants } from '../utils/animations'
 
 function formatGmtOffset(date) {
@@ -43,21 +42,15 @@ function LocalTime() {
 }
 
 function ProfileHeader() {
-  const containerRef = useRef(null)
-  const [hovered, setHovered] = useState(false)
-
   return (
-    <div ref={containerRef} className="relative w-full">
+    <div className="relative w-full">
+      <div className="header-side-lines" aria-hidden="true" />
       <motion.div
         initial="hidden"
         animate="show"
         variants={sectionVariants}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        className="relative flex h-[88px] w-full items-center gap-5 overflow-x-clip px-6 sm:h-[74px]"
+        className="relative flex h-[88px] w-full items-center gap-5 px-6 sm:h-[74px]"
       >
-        <PixelRunner containerRef={containerRef} paused={hovered} />
-
         <a
           href="https://www.linkedin.com/in/abdullahkhannn/"
           target="_blank"
@@ -80,20 +73,10 @@ function ProfileHeader() {
           >
             abdullah
           </motion.h1>
-          <a
-            href="https://twitter.com/abduwu08"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1.5 inline-block text-sm leading-none text-p-muted hover:text-p-text"
-          >
-            @abduwu08
-          </a>
         </div>
 
         <LocalTime />
       </motion.div>
-
-      <div className="section-heading-border" aria-hidden="true" />
     </div>
   )
 }

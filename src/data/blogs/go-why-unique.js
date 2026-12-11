@@ -8,7 +8,7 @@ export const goWhyUniqueBlog = {
     },
     {
       type: 'paragraph',
-      text: 'That plainness is the point. Go was designed at Google for teams building large, long-lived backend systems. The goal was not maximum expressiveness. It was readability, predictable performance, and getting working software into production without fighting the language.',
+      text: '[[That plainness is the point.]] Go was designed at Google for teams building large, long-lived backend systems. The goal was not maximum expressiveness. It was [[readability, predictable performance]], and getting working software into production without fighting the language.',
     },
     {
       type: 'paragraph',
@@ -21,7 +21,7 @@ export const goWhyUniqueBlog = {
     },
     {
       type: 'paragraph',
-      text: 'Most languages force a tradeoff: either you get safety and structure, or you get speed of iteration. Go tries to sit in a practical middle: statically typed, compiled, garbage-collected, but with a syntax close enough to C that you can read someone else\'s code on day one.',
+      text: 'Most languages force a tradeoff: either you get safety and structure, or you get speed of iteration. Go tries to sit in a [[practical middle]]: statically typed, compiled, garbage-collected, but with a syntax close enough to C that you can read someone else\'s code on day one.',
     },
     {
       type: 'pre',
@@ -41,7 +41,7 @@ Explicit flow >  Hidden control flow`,
     },
     {
       type: 'paragraph',
-      text: 'Go does not have classes or inheritance. You compose behavior with structs and methods, and you share capabilities through interfaces. That sounds limiting until you realize how much mental overhead disappears when you stop designing type hierarchies.',
+      text: 'Go does not have classes or inheritance. You compose behavior with structs and methods, and you share capabilities through interfaces. That sounds limiting until you realize [[how much mental overhead disappears]] when you stop designing type hierarchies.',
     },
     {
       type: 'code',
@@ -65,7 +65,7 @@ func main() {
     },
     {
       type: 'paragraph',
-      text: 'This is what I mean by simplicity that scales: a 200-line service and a 20,000-line service still look like Go. You are not rewarded for inventing architecture patterns just to make the compiler happy.',
+      text: 'This is what I mean by [[simplicity that scales]]: a 200-line service and a 20,000-line service still look like Go. You are not rewarded for inventing architecture patterns just to make the compiler happy.',
     },
     {
       type: 'heading',
@@ -107,7 +107,7 @@ func main() {
     },
     {
       type: 'paragraph',
-      text: 'The unique part is not just goroutines. It is how they pair with channels. Instead of sharing memory and adding locks everywhere, Go encourages passing data through channels: "Do not communicate by sharing memory; share memory by communicating."',
+      text: 'The unique part is not just goroutines. It is how they pair with channels. Instead of sharing memory and adding locks everywhere, Go encourages passing data through channels: [[Do not communicate by sharing memory; share memory by communicating.]]',
     },
     {
       type: 'code',
@@ -147,7 +147,7 @@ func main() {
     },
     {
       type: 'paragraph',
-      text: 'Go interfaces are implicit. A type satisfies an interface by implementing its methods. There is no `implements` keyword and no declaration on the struct side. That inversion changed how I think about abstractions.',
+      text: '[[Go interfaces are implicit.]] A type satisfies an interface by implementing its methods. There is no `implements` keyword and no declaration on the struct side. That inversion changed how I think about abstractions.',
     },
     {
       type: 'code',
@@ -184,7 +184,7 @@ func main() {
     },
     {
       type: 'paragraph',
-      text: 'Go does not have exceptions. Functions return errors as values, and you handle them explicitly. People complain about `if err != nil` until they debug a production outage caused by an exception thrown five layers deep.',
+      text: 'Go does not have exceptions. [[Functions return errors as values]], and you handle them explicitly. People complain about `if err != nil` until they debug a production outage caused by an exception thrown five layers deep.',
     },
     {
       type: 'code',
@@ -251,7 +251,7 @@ go build   → single static binary output`,
     },
     {
       type: 'paragraph',
-      text: 'Go compiles quickly relative to many statically typed languages, and the output is a single binary with no runtime dependency to install on the server. Cross-compilation is built in:',
+      text: 'Go compiles quickly relative to many statically typed languages, and the output is a [[single binary]] with no runtime dependency to install on the server. Cross-compilation is built in:',
     },
     {
       type: 'code',
@@ -282,7 +282,7 @@ go build   → single static binary output`,
     },
     {
       type: 'paragraph',
-      text: 'Rust taught me to respect what a type system can guarantee. Go taught me to respect what a team can maintain. They solve different problems. What made Go unique in my stack was the feeling that the language gets out of the way, not by being simplistic, but by being deliberate.',
+      text: 'Rust taught me to respect what a type system can guarantee. Go taught me to respect what a team can maintain. They solve different problems. What made Go unique in my stack was the feeling that [[the language gets out of the way]], not by being simplistic, but by being deliberate.',
     },
     {
       type: 'paragraph',

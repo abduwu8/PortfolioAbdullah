@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { FiMoon, FiSun } from 'react-icons/fi'
 import { useTheme } from '../context/ThemeContext'
+import StaticGradient from './StaticGradient'
 
 function Navbar() {
   const themeButtonRef = useRef(null)
@@ -17,9 +18,22 @@ function Navbar() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-[78px] border-b border-p-line bg-p-bg">
+    <header className="fixed inset-x-0 top-0 z-50 h-[78px] overflow-hidden bg-transparent dark:bg-p-bg">
+      {!isDark && (
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[100dvh]">
+          <StaticGradient
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              aspectRatio: 'auto',
+            }}
+          />
+        </div>
+      )}
       <nav
-        className="mx-auto flex h-full w-full max-w-3xl items-center justify-end px-6"
+        className="relative z-10 mx-auto flex h-full w-full max-w-3xl items-center justify-end px-6"
         aria-label="Main navigation"
       >
         <button

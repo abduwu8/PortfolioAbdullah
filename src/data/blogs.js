@@ -8,11 +8,11 @@ export const blogs = [
     content: [
       {
         type: 'paragraph',
-        text: 'Artificial Intelligence (AI) is rapidly reshaping Indian higher education, moving from experimentation to mainstream adoption. AI tools are being used to make learning more personalized, improve teaching methods, and simplify how colleges are managed. These technologies help teachers handle big classes, give students customized support, and make administrative work easier. However, the growing use of AI also brings challenges, such as training staff, updating technology, and addressing ethical concerns.',
+        text: 'Artificial Intelligence (AI) is rapidly reshaping Indian higher education, [[moving from experimentation to mainstream adoption]]. AI tools are being used to make learning more personalized, improve teaching methods, and simplify how colleges are managed. These technologies help teachers handle big classes, give students customized support, and make administrative work easier. However, the growing use of AI also brings challenges, such as training staff, updating technology, and addressing ethical concerns.',
       },
       {
         type: 'paragraph',
-        text: 'Across India, colleges and universities are quickly moving beyond initial experiments with AI to integrating these technologies into everyday academic life. AI-driven tools now support a variety of function, personalizing lessons, helping teachers manage large classes, creating teaching materials, and enabling more efficient grading and feedback. Many institutions are also using chatbots to answer routine student questions and adaptive learning platforms to address individual student needs. This shift isn\'t limited to science or engineering departments; it is reaching across disciplines, changing the way students learn and how teachers plan and deliver lessons.',
+        text: 'Across India, colleges and universities are quickly moving beyond initial experiments with AI to integrating these technologies into everyday academic life. AI-driven tools now support a variety of function, [[personalizing lessons]], helping teachers manage large classes, creating teaching materials, and enabling more efficient grading and feedback. Many institutions are also using chatbots to answer routine student questions and adaptive learning platforms to address individual student needs. This shift isn\'t limited to science or engineering departments; it is reaching across disciplines, changing the way students learn and how teachers plan and deliver lessons.',
       },
       {
         type: 'paragraph',
@@ -20,16 +20,16 @@ export const blogs = [
       },
       {
         type: 'quote',
-        text: 'I recently came across a report saying that over 50% of higher education institutions (HEIs) in India are now using generative AI to develop learning materials. On top of that, around 60% of these institutions are allowing students to use AI tools in their studies. How are universities and students adapting to this shift? Do you think this widespread use of AI in education is beneficial, or are there potential downsides we should be worried about?',
+        text: 'I recently came across a report saying that [[over 50% of higher education institutions (HEIs) in India are now using generative AI]] to develop learning materials. On top of that, around 60% of these institutions are allowing students to use AI tools in their studies. How are universities and students adapting to this shift? Do you think this widespread use of AI in education is beneficial, or are there potential downsides we should be worried about?',
         cite: 'Reddit user shobbit_pratap',
       },
       {
         type: 'paragraph',
-        text: 'The responses to the Reddit post showed that people have mixed feelings about the use of AI in Indian colleges. Some users were skeptical and worried that too much use of AI could make students and teachers take shortcuts, leading to less real learning and creativity. They felt that if teachers and students rely too much on AI, it could hurt the quality of education. But as technology becomes a daily part of college life, one important question remains:',
+        text: 'The responses to the Reddit post showed that people have [[mixed feelings]] about the use of AI in Indian colleges. Some users were skeptical and worried that too much use of AI could make students and teachers take shortcuts, leading to less real learning and creativity. They felt that if teachers and students rely too much on AI, it could hurt the quality of education. But as technology becomes a daily part of college life, one important question remains:',
       },
       {
         type: 'paragraph',
-        text: 'Can the true value of education be preserved if machines play such a big role in teaching and learning, or does real understanding always require the human touch?',
+        text: '[[Can the true value of education be preserved]] if machines play such a big role in teaching and learning, or does [[real understanding always require the human touch]]?',
         emphasis: true,
       },
       {
@@ -42,7 +42,7 @@ export const blogs = [
       },
       {
         type: 'paragraph',
-        text: 'Overall, the findings suggest that Indian colleges and universities are in a transitional stage, open to integrating AI but still facing gaps in awareness, training, and cross-disciplinary adoption. Continued support for professional development and improvements in digital infrastructure will be key to ensuring that AI\'s full benefits can be realized across all academic departments and educator generations, while maintaining educational quality and integrity.',
+        text: 'Overall, the findings suggest that Indian colleges and universities are in a [[transitional stage]], open to integrating AI but still facing gaps in awareness, training, and cross-disciplinary adoption. Continued support for professional development and improvements in digital infrastructure will be key to ensuring that AI\'s full benefits can be realized across all academic departments and educator generations, while maintaining educational quality and integrity.',
       },
       {
         type: 'paragraph',
@@ -50,7 +50,7 @@ export const blogs = [
       },
       {
         type: 'paragraph',
-        text: 'Answering the deeper question of whether technology alone can deliver real educational value, this research finds that AI\'s impact in Indian higher education is meaningful, yet incomplete without the human element. The faculty data shows that readiness and positive attitudes toward AI depend on experience, training, and a willingness to adapt, all rooted in personal and professional growth. While AI tools can make learning more personalized and efficient, true understanding and educational quality still rely on the expertise, mentorship, and judgment of educators. In other words, technology is a powerful aid, but the heart of learning continues to be shaped by human knowledge, creativity, and connection.',
+        text: 'Answering the deeper question of whether technology alone can deliver real educational value, this research finds that AI\'s impact in Indian higher education is [[meaningful, yet incomplete without the human element]]. The faculty data shows that readiness and positive attitudes toward AI depend on experience, training, and a willingness to adapt, all rooted in personal and professional growth. While AI tools can make learning more personalized and efficient, true understanding and educational quality still rely on the expertise, mentorship, and judgment of educators. In other words, technology is a powerful aid, but the heart of learning continues to be shaped by human knowledge, creativity, and connection.',
       },
       {
         type: 'paragraph',

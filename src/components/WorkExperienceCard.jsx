@@ -59,15 +59,6 @@ function WorkExperienceCard({ experience }) {
 
         {expanded && (
           <div className="relative mt-5 pl-11">
-            <div
-              className="absolute bottom-3 left-[15px] top-0 w-px bg-p-border"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute bottom-3 left-[15px] h-px w-4 bg-p-border"
-              aria-hidden="true"
-            />
-
             <ul className="space-y-2.5 text-sm leading-6 text-p-text">
               {bullets.map((bullet) => (
                 <li key={bullet} className="relative flex gap-2.5 pl-0">

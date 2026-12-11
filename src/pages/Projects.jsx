@@ -26,7 +26,7 @@ function ProjectsSection() {
               <motion.div
                 key={p.title}
                 variants={itemVariants}
-                className="border-b border-p-border pb-5"
+                className="pb-5"
               >
                 <div className="flex items-start gap-4">
                   <span className="shrink-0 text-sm font-medium tabular-nums text-p-muted">

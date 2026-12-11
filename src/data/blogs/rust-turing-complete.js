@@ -4,11 +4,11 @@ export const rustTuringCompleteBlog = {
   content: [
     {
       type: 'paragraph',
-      text: "Rust's type system is famous for being incredibly powerful and expressive. It allows us to encode complex state machines and invariants directly into the types, ensuring that invalid states are unrepresentable at compile time.",
+      text: "Rust's type system is famous for being incredibly powerful and expressive. It allows us to encode complex state machines and invariants directly into the types, ensuring that [[invalid states are unrepresentable at compile time]].",
     },
     {
       type: 'paragraph',
-      text: 'But did you know that the Rust trait system is actually Turing complete?',
+      text: 'But did you know that [[the Rust trait system is actually Turing complete]]?',
     },
     {
       type: 'heading',
@@ -17,7 +17,7 @@ export const rustTuringCompleteBlog = {
     },
     {
       type: 'paragraph',
-      text: 'In computability theory, a system of data-manipulation rules is said to be Turing-complete if it can be used to simulate any Turing machine. This means it can compute any computable function, given enough time and memory.',
+      text: 'In computability theory, a system of data-manipulation rules is said to be Turing-complete if it can be used to [[simulate any Turing machine]]. This means it can compute any computable function, given enough time and memory.',
     },
     {
       type: 'heading',
@@ -26,7 +26,7 @@ export const rustTuringCompleteBlog = {
     },
     {
       type: 'paragraph',
-      text: 'The most important thing for doing all this with the type system is to have a good understanding of recursion. We are going to use recursion to create a set of types that can be used to represent a set of values, datastructure like list, tuple, etc.',
+      text: 'The most important thing for doing all this with the type system is to have a [[good understanding of recursion]]. We are going to use recursion to create a set of types that can be used to represent a set of values, datastructure like list, tuple, etc.',
     },
     {
       type: 'heading',
@@ -139,7 +139,7 @@ struct Next<T: Num>(std::marker::PhantomData<T>);`,
     },
     {
       type: 'paragraph',
-      text: 'For our arithmetic operations, we are going to use Peano Axioms, which are a set of axioms for the natural numbers that can be used to define operations like addition, subtraction and multiplication in a recursive way.',
+      text: 'For our arithmetic operations, we are going to use [[Peano Axioms]], which are a set of axioms for the natural numbers that can be used to define operations like addition, subtraction and multiplication in a recursive way.',
     },
     {
       type: 'heading',
@@ -320,7 +320,7 @@ type B = Next<Next<Next< ... Zero ... >>> // Next<...> applied B times`,
     },
     {
       type: 'paragraph',
-      text: "You can skip the above explanation if you understand the mathematical definition of addition that we defined above, but I think it is important to understand how the recursion works in Rust's type system. And you should be able to dry run the type system code in your head because that's the only way to debug your code.",
+      text: "You can skip the above explanation if you understand the mathematical definition of addition that we defined above, but I think it is important to understand how the recursion works in Rust's type system. And you should be able to [[dry run the type system code in your head]] because that's the only way to debug your code.",
     },
     {
       type: 'heading',
@@ -395,7 +395,7 @@ where
     },
     {
       type: 'paragraph',
-      text: "Multiplication is kinda the hardest thing to figure, it took me a while to come up with a recursive definition that would work with rust's type system, here it is:",
+      text: "[[Multiplication is kinda the hardest thing to figure]], it took me a while to come up with a recursive definition that would work with rust's type system, here it is:",
     },
     {
       type: 'paragraph',

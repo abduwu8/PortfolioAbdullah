@@ -19,7 +19,7 @@ function StackSection() {
             evolving as I continue to learn and grow as a developer.
           </p>
 
-          <div className="divide-y divide-p-border border-y border-p-border">
+          <div className="space-y-2">
             {skillGroups.map((group, index) => (
               <div
                 key={group.label}
